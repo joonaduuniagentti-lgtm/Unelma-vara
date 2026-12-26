@@ -470,6 +470,8 @@ body.in-clouds > .ui *{pointer-events:none!important}
 #kap-controls{display:flex;flex-direction:column;align-items:center;gap:5px}
 #kap-people,#kap-places,#kap-tools{display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:3px;pointer-events:auto;scrollbar-width:thin}
 #kap-people button,#kap-places button,#kap-tools button{flex:0 0 auto;font-size:.82rem;padding:5px 9px}
+#kap-tools .kap-weather{background:linear-gradient(160deg,#fff3bd,#ffc14a);color:#622416;border-color:#a43b23}
+#kap-tools #kap-slurp{background:linear-gradient(160deg,#e8462c,#b51b28);color:white;border-color:#8c1522}
 .in-kap-moon #kap-people,.in-kap-moon #kap-places,.in-kap-moon #kap-tools > :not(.kap-moon-action){display:none!important}
 #kap-status{max-width:100%;box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:break-word;font-family:var(--display);font-size:1.05rem;padding:4px 12px}
 #kap-veil{position:fixed;inset:0;z-index:45;background:#120d20;pointer-events:none;opacity:0}
@@ -479,7 +481,7 @@ body.in-clouds > .ui *{pointer-events:none!important}
  <div id="kap-header"><section class="sticker"><h2 id="kap-heading">Kapinala · Pluto</h2><p id="kap-message" role="status" aria-live="polite"></p></section><button type="button" id="kap-home">Takaisin kotiin</button></div>
  <div id="kap-controls"><div id="kap-status" class="sticker" role="status" tabindex="-1"></div><div id="kap-people" aria-label="Valitse hahmo"><button type="button" id="kap-k0" aria-pressed="false">Elea</button><button type="button" id="kap-k1" aria-pressed="false">Leia</button><button type="button" id="kap-k2" aria-pressed="false">Aada</button><button type="button" id="kap-k3" aria-pressed="false">Sofia</button><button type="button" id="kap-k4" aria-pressed="false">Peppi</button><button type="button" id="kap-k5" aria-pressed="false">Aava</button><button type="button" id="kap-k6" aria-pressed="false">Luka</button><button type="button" id="kap-k7" aria-pressed="false">Joona</button></div>
  <div id="kap-places" aria-label="Kapinalan paikat"><button type="button" id="kap-yard">Mökin piha</button><button type="button" id="kap-outhouse">Huussi</button><button type="button" id="kap-sweet">Tikkaripensas</button><button type="button" id="kap-dust">Sillan yli puulle</button><button type="button" id="kap-forest">Taikametsä</button><button type="button" id="kap-shore">Kultalammen ranta</button><button type="button" id="kap-berry">Satumarjapensas</button><button type="button" id="kap-phoenix">Feeniksin pesä</button><button type="button" id="kap-tree">Ontto puu</button><button type="button" id="kap-inside">Puun sisään</button></div>
- <div id="kap-tools"><button type="button" class="kap-moon-action" id="kap-moon" hidden>Lennä kuuhun</button><button type="button" class="kap-moon-action" id="kap-moon-shave" hidden>Höylää kuuta</button><button type="button" class="kap-moon-action" id="kap-moon-back" hidden>Lennä Plutoon</button><button type="button" id="kap-phoenix-call" hidden>Kutsu Feeniks</button><button type="button" id="kap-spruce-sing" hidden>Laula</button><button type="button" id="kap-pick-berries" hidden>Poimi marjoja</button><button type="button" id="kap-make-jam" hidden>Vie marjat keittiöön</button><button type="button" id="kap-take" hidden>Ota tikkari</button><button type="button" id="kap-candy-eat" hidden>Syö tikkari</button><button type="button" id="kap-enter">Mökkiin sisälle</button><button type="button" id="kap-stand" hidden>Nouse ylös</button><button type="button" id="kap-exit" hidden>Ulos mökistä</button><button type="button" id="kap-table" hidden>Istu pöytään</button><button type="button" id="kap-sofa" hidden>Istu sohvalle</button><button type="button" id="kap-read" hidden>Lue satukirjaa</button><button type="button" id="kap-cook" hidden>Paista lettuja</button><button type="button" id="kap-pour" hidden>Kaada teetä</button><button type="button" id="kap-tea" hidden>Juo teetä</button><button type="button" id="kap-magic" hidden>Kosketa taikapölyä</button><button type="button" id="kap-climb" hidden>Kiipeä puun sisällä</button><button type="button" id="kap-all">Koko Kapinala</button><button type="button" id="kap-cabin">Mökki</button><button type="button" id="kap-car">Taloauto</button><button type="button" id="kap-space">Avaruus</button><button type="button" id="kap-ground" hidden>Takaisin puutarhaan</button></div></div>
+ <div id="kap-tools"><button type="button" class="kap-weather" id="kap-storm" hidden>Spagettimyrsky</button><button type="button" class="kap-weather" id="kap-storm-go" hidden>Tornadon luo</button><button type="button" class="kap-weather" id="kap-slurp" hidden>Imaise ketsuppi</button><button type="button" class="kap-moon-action" id="kap-moon" hidden>Lennä kuuhun</button><button type="button" class="kap-moon-action" id="kap-moon-shave" hidden>Höylää kuuta</button><button type="button" class="kap-moon-action" id="kap-moon-back" hidden>Lennä Plutoon</button><button type="button" id="kap-phoenix-call" hidden>Kutsu Feeniks</button><button type="button" id="kap-spruce-sing" hidden>Laula</button><button type="button" id="kap-pick-berries" hidden>Poimi marjoja</button><button type="button" id="kap-make-jam" hidden>Vie marjat keittiöön</button><button type="button" id="kap-take" hidden>Ota tikkari</button><button type="button" id="kap-candy-eat" hidden>Syö tikkari</button><button type="button" id="kap-enter">Mökkiin sisälle</button><button type="button" id="kap-stand" hidden>Nouse ylös</button><button type="button" id="kap-exit" hidden>Ulos mökistä</button><button type="button" id="kap-table" hidden>Istu pöytään</button><button type="button" id="kap-sofa" hidden>Istu sohvalle</button><button type="button" id="kap-read" hidden>Lue satukirjaa</button><button type="button" id="kap-cook" hidden>Paista lettuja</button><button type="button" id="kap-pour" hidden>Kaada teetä</button><button type="button" id="kap-tea" hidden>Juo teetä</button><button type="button" id="kap-magic" hidden>Kosketa taikapölyä</button><button type="button" id="kap-climb" hidden>Kiipeä puun sisällä</button><button type="button" id="kap-all">Koko Kapinala</button><button type="button" id="kap-cabin">Mökki</button><button type="button" id="kap-car">Taloauto</button><button type="button" id="kap-space">Avaruus</button><button type="button" id="kap-ground" hidden>Takaisin puutarhaan</button></div></div>
 </div><div id="kap-veil" hidden aria-hidden="true"></div>
 
 <button type="button" id="christmas-box-world" hidden>Avaa laatikko</button>
@@ -17357,6 +17359,299 @@ function kapIslandCommand(a,command){if(!command.internal&&kapinala.moonPending=
 function kapIslandRunCommand(a){const q=a.islandNext||{kind:'go',place:'shore'};a.islandNext=null;if(q.kind==='point')return kapGoPoint(q.point,a.entity,kapinala.returning);if(q.kind==='home')return kapHomeGo(q.action,a.entity,q.id,!!q.linked);if(q.kind==='nature')return kapNatureStart(q.action,a.entity,q.id);return kapGo(q.place,a.entity,q.internal||kapinala.returning);}
 function kapIslandTick(a,dt){if(!a.island)return;const s=a.island,T=a.islandPose;if(T){T.time+=dt;const u=smooth(0,.65,T.time);a.floor.copy(T.from).lerp(T.to,u);kapPose(a,0);kapSeatPose(a,s,T.mode==='sit'?u:1-u);if(u===1){a.islandPose=null;a.place='island';if(T.mode==='stand'){a.island=null;s.owner=null;a.islandTravel={direction:'out'};kapIslandFly(a,KAP.shore.clone(),()=>{a.islandTravel=null;a.place='shore';kapIslandRunCommand(a);});}else if(a.islandNext)kapIslandCommand(a,a.islandNext);}}else kapSeatPose(a,s);}
 
+ 
+const KAP_SAUCE={x:-14.8,z:14.5,rain:5.8};
+function kapStormBuild(){
+ const A=kapinala,root=new THREE.Group(),funnel=new THREE.Group();
+ const S=A.storm={root,funnel,phase:'off',time:0,owner:null,pasta:[],drops:[]};
+ root.position.set(KAP_SAUCE.x,kapWalkingHeight(KAP_SAUCE.x,KAP_SAUCE.z),KAP_SAUCE.z);
+ root.name='Spagettimyrsky';funnel.name='Ketsuppitornado';root.add(funnel);A.world.add(root);
+ const random=lcg(749345),tau=2*PI;
+  
+  
+ const profile=[[.04,.02],[.45,.025],[.57,.10],[.47,.19],[.32,.29],[.245,.48],[.24,.80],[.36,1.35],[.54,1.90],[.78,2.52],[1.04,3.15],[1.39,3.74],[1.78,4.24],[2.12,4.59],[2.2,4.77],[2.13,4.93],[1.91,4.98],[1.68,4.83],[1.40,4.54],[.96,4.20],[.40,3.92],[.01,3.86]];
+ const section=new THREE.CatmullRomCurve3(profile.map(([r,y])=>V(r,y,0)));
+ const pos=[],rgb=[],idx=[],N=56,M=84,col=new THREE.Color();
+ for(let j=0;j<=M;j++){
+  const p=section.getPoint(j/M),h=p.y/5,w=smooth(.6,1,h);
+  for(let i=0;i<N;i++){
+   const a=tau*i/N,b=a-3.85*p.y+.17*Math.sin(a*2+p.y),fold=Math.sin(3*b+.3*Math.cos(2*b));
+   const r=p.x*(1+.085*fold+.026*Math.sin(6*b)+w*.07*Math.cos(4*a+.6));
+   pos.push(.29*Math.sin(h*6)*h+r*Math.cos(a),p.y+w*(.16*Math.sin(3*a)+.11*Math.sin(5*a)),.24*h*Math.cos(7*h)+r*Math.sin(a));
+   col.setHex(0x9f081a).lerp(new THREE.Color(0xff4021),(.48+.42*fold+.08*Math.sin(2*b))*smooth(.08,.38,p.x));
+   col.lerp(new THREE.Color(0xff9161),.43*Math.pow(Math.max(0,Math.sin(3*b+.7)),12));
+   rgb.push(col.r,col.g,col.b);
+   if(j){const l=(j-1)*N+i,m=(j-1)*N+(i+1)%N;idx.push(l,l+N,m,m,l+N,m+N);}
+  }
+ }
+ const geo=new THREE.BufferGeometry();geo.setIndex(idx);geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));geo.computeVertexNormals();
+ const sauce=new THREE.MeshPhongMaterial({vertexColors:true,specular:0xffb28d,shininess:54,side:THREE.DoubleSide});
+ S.core=new THREE.Mesh(geo,sauce);S.core.castShadow=true;funnel.add(S.core);
+ const red=S.red=new THREE.MeshPhongMaterial({color:0xf12919,specular:0xffbc92,shininess:42});
+ const gold=new THREE.MeshPhongMaterial({color:0xffce52,specular:0xffe6a1,shininess:28});
+  
+ const curls=polarPart(funnel,'Pyörteeseen tarttuneet spagetit',()=>{
+  for(let k=0;k<8;k++){
+   const pts=[],start=.28+k*.072;
+   for(let j=0;j<=25;j++){
+    const u=j/25,p=section.getPoint(start+.145*u),h=p.y/5,a=2.39*k+3.85*p.y+.12*Math.sin(6*u);
+    const r=p.x*1.14+.09+.09*Math.sin(u*PI);
+    pts.push(V(.29*Math.sin(h*6)*h+r*Math.cos(a),p.y+.06*Math.sin(7*u),.24*h*Math.cos(7*h)+r*Math.sin(a)));
+   }
+   const tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),36,.027,5,false);
+   add(tube,k%2?0xffdb63:0xffad29,0,0,0,1,1,1);tube.dispose();
+  }
+ });
+ curls.children.forEach(o=>o.castShadow=false);
+ const burst=S.burst=new THREE.InstancedMesh(ULS,red,60);funnel.add(burst);burst.frustumCulled=false;
+ for(let i=0;i<burst.count;i++)S.drops.push({angle:random()*tau,phase:random(),height:.28+.94*random(),speed:.56+random()*.48,size:.033+random()*.074});
+  
+ S.dummy=new THREE.Object3D();
+ for(let k=0;k<4;k++){
+  const points=[];for(let j=0;j<=12;j++){const u=j/12;points.push(V(.11*Math.sin(u*(5+k)+k),u-.5,.082*Math.cos(6*u+k)));}
+  const strand=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),12,.031,5,false);
+  const batch=new THREE.InstancedMesh(strand,gold,still?14:52);batch.frustumCulled=false;root.add(batch);
+  const items=[];
+  for(let i=0;i<batch.count;i++){
+   const x=random()*13-5.3,z=random()*8.6-5.35;
+   items.push({x,z,ground:kapWalkingHeight(x+root.position.x,z+root.position.z)-root.position.y,spin:random()*tau,delay:random()*2.9,speed:.83+random()*.44,size:.68+random()*.69});
+   batch.setColorAt(i,new THREE.Color([0xfffee1,0xffcb70,0xffe8c1,0xfff395][i%4]));
+  }
+  S.pasta.push({batch,items});
+ }
+ S.shade=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:0x66223e,transparent:true,opacity:.22,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));
+ S.shade.rotation.x=-PI/2;S.shade.position.y=.018;root.add(S.shade);
+ return S;
+}
+function kapStormRain(S,t){
+ const m=S.dummy;
+ if(t>=10.5&&!S.pasta[0].batch.visible)return;
+ for(const {batch,items} of S.pasta){
+  batch.visible=t<10.5;if(!batch.visible)continue;
+  for(let i=0;i<items.length;i++){
+   const p=items[i],period=3.12/p.speed,age=t-p.delay,cycle=Math.min(Math.floor(age/period),Math.floor((6.3-p.delay)/period)),u=(age-cycle*period)*p.speed;
+   const fall=clamp(u/2.5,0,1),land=smooth(2.27,2.55,u),dim=smooth(2.68,3.12,u),roll=fall*4.4+p.spin;
+   const size=age<0?0:p.size*(1-dim)*smooth(0,.35,u);
+   m.position.set(p.x+.37*Math.sin(roll),p.ground+10.3*(1-fall*fall)+.045+.08*Math.sin(PI*clamp((u-2.50)*3,0,1)),p.z+.28*Math.cos(roll));
+   m.rotation.set((.48*Math.sin(roll*1.3))*(1-land)+land*PI/2,roll,Math.cos(roll)*.5*(1-land),'YXZ');
+   m.scale.set(size,size,size*(1-.63*land));m.updateMatrix();batch.setMatrixAt(i,m.matrix);
+  }
+  batch.instanceMatrix.needsUpdate=true;
+ }
+}
+function kapStormWhirl(S,drain){
+ const t=S.time,spin=t*(still?.39:2.55),m=S.dummy;
+ const lift=smooth(4.85,7.3,t),width=smooth(4.85,6.45,t)*(1-drain)**.58;
+ S.funnel.visible=S.shade.visible=width>.001;
+ if(!S.funnel.visible)return;
+ S.shade.scale.setScalar(1.42*width);S.funnel.scale.set(width,lift*(1-drain),width);
+ S.funnel.rotation.y=-spin;
+ for(let i=0;i<S.drops.length;i++){
+  const p=S.drops[i],u=(p.phase+spin*.32*p.speed)%1,bottom=i%4===0;
+  const radius=bottom?.28+u*.88:1.75+u*1.36,h=bottom?.08:4.7;
+  const a=p.angle+u*1.12,r=p.size*Math.sin(PI*u);
+  m.position.set(radius*Math.cos(a),h+4*p.height*u*(1-u)*(bottom?.48:1)-u*u*(bottom?.06:1.3),radius*Math.sin(a));
+  m.rotation.set(0,-a,(u-.5)*2.8,'YXZ');m.scale.set(r,r*1.55,r);m.updateMatrix();S.burst.setMatrixAt(i,m.matrix);
+ }
+ S.burst.instanceMatrix.needsUpdate=true;
+}
+
+ 
+ 
+function kapStormTube(parent,material,n=32){
+ const g=new THREE.BufferGeometry(),sides=9,indices=[];
+ for(const attr of ['position','normal'])g.setAttribute(attr,new THREE.BufferAttribute(new Float32Array((n+1)*sides*3),3).setUsage(THREE.DynamicDrawUsage));
+ for(let i=0;i<n;i++)for(let j=0;j<sides;j++){
+  const a=i*sides+j,b=i*sides+(j+1)%sides;indices.push(a,b,a+sides,b,b+sides,a+sides);
+ }
+ g.setIndex(indices);
+ const mesh=new THREE.Mesh(g,material);mesh.frustumCulled=false;parent.add(mesh);
+ const p=V(),d=V(),x=V(),y=V(),normal=V(),curve=new THREE.CubicBezierCurve3();
+ mesh.bend=(a,b,c,e,radius)=>{
+  curve.v0.copy(a);curve.v1.copy(b);curve.v2.copy(c);curve.v3.copy(e);
+  x.set(1,0,0);
+  for(let i=0;i<=n;i++){
+   const u=i/n,r=radius(u);curve.getPoint(u,p);curve.getTangent(u,d);
+   if(Math.abs(x.dot(d))>.99)x.set(0,0,1);
+   y.crossVectors(d,x).normalize();x.crossVectors(y,d).normalize();
+   for(let j=0;j<sides;j++){
+    const t=j*2*PI/sides,k=i*sides+j;normal.copy(x).multiplyScalar(Math.cos(t)).addScaledVector(y,Math.sin(t));
+    g.attributes.normal.setXYZ(k,normal.x,normal.y,normal.z);
+    g.attributes.position.setXYZ(k,p.x+r*normal.x,p.y+r*normal.y,p.z+r*normal.z);
+   }
+  }
+  g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true;
+ };
+ return mesh;
+}
+function kapStormVacuum(S){
+ const G=S.gear=new THREE.Group();G.name='Avaruusimuri';S.root.add(G);
+ const ink=0x20305a,mint=0x31c9cf,ivory=0xfff0ce,brass=0xffae38;
+ const barrel=S.vacuum=polarPart(G,'Tähtimoottori ja suppilosuutin',()=>{
+  cy(mint,0,0,.01,.115,.245,PI/2);sp(ink,0,0,-.116,.104,.104,.06);
+  for(const z of [-.088,.094]){cy(ivory,0,0,z,.123,.032,PI/2);to(brass,0,0,z,.12);}
+  for(const side of [-1,1]){
+   const x=side*.16;rod(ink,[side*.08,.028,-.055],[x,.028,-.055],.022);
+   rod(ink,[side*.08,.028,.08],[x,.028,.08],.022);rod(brass,[x,.028,-.055],[x,.028,.08],.024);
+   for(let i=0;i<3;i++)bx(ink,side*.112,.003,i*.035-.034,.012,.048,.014,.1);
+  }
+  cy(ink,0,0,.15,.078,.09,PI/2);tp(mint,0,0,.215,.132,.138,-PI/2);  
+  cy(ink,0,0,.287,.126,.024,PI/2);to(ivory,0,0,.30,.128);to(0x55fffd,0,0,.304,.094);
+  cy(0x41182c,0,0,.302,.071,.008,PI/2);
+  cy(ink,0,.112,0,.046,.048);hs(0xff784a,0,.14,0,.039,.037,.039);
+ });
+ barrel.visible=false;
+ S.rotor=polarPart(barrel,'Imurin valokehä',()=>{
+  for(let i=0;i<8;i++){const a=i*PI/4;ls(i%2?ivory:brass,.135*Math.cos(a),.135*Math.sin(a),.3,.014);}
+ });
+ S.stream=kapStormTube(G,S.red);
+ S.hose=kapStormTube(G,new THREE.MeshPhongMaterial({color:0x84f6ff,transparent:true,opacity:.35,depthWrite:false,shininess:80}),18);
+ S.hoseJuice=kapStormTube(G,S.red,22);
+ S.mouth=new THREE.Mesh(ULS,new THREE.MeshPhongMaterial({color:ink}));G.add(S.mouth);
+ S.stream.visible=G.visible=false;
+}
+function kapStormDrink(S,dt){
+ S.sip+=dt;const a=S.owner,k=a.entity,c=k.cfg,t=S.sip,drain=smooth(1.05,5.25,t);
+ const raise=smooth(0,.82,t)*(1-smooth(5.85,6.52,t)),pulse=still?0:Math.sin(t*13);
+ const G=S.gear,v=S.vacuum,s=c.al/.45;
+ G.visible=v.visible=true;G.position.copy(k.g.position).sub(S.root.position);
+ G.rotation.y=k.g.rotation.y;G.scale.setScalar(s);
+ v.position.set(0,c.sy/s-.35+.27*raise,.24+.125*raise);v.rotation.x=.52*(1-raise)+(.07+.02*pulse)*raise;
+ v.scale.setScalar(.02+.98*raise);S.rotor.rotation.z=still?0:t*8;
+ k.g.updateWorldMatrix(true,false);G.updateWorldMatrix(true,true);
+ const targets=[1,-1].map((sign,i)=>{
+  const hand=k.g.localToWorld(k.arms[i].position.clone().add(V(0,-c.al,0)));
+  return hand.lerp(v.localToWorld(V(sign*.16,.028,.015)),raise);
+ });
+ if(a.candyProp)a.candyProp.visible=false;
+ k.arms.forEach(m=>m.rotation.set(0,0,0));kapHomeHands(k,kapHomeRig(a).arms,targets);
+ const mouth=V(0,c.mouthY??(c.baby?.465:c.H>1.2?1.035:.752),c.baby?.132:.15).multiplyScalar(1/s);
+ const back=G.worldToLocal(v.localToWorld(V(0,0,-.137))),tip=G.worldToLocal(v.localToWorld(V(0,0,.31)));
+  
+ const join=smooth(.22,.96,t)*(1-smooth(5.65,6.28,t));
+ const end=back.clone().lerp(mouth,join),b=back.clone().add(V(-.245,.04,.05).multiplyScalar(join)),d=end.clone().add(V(-.105,.015,.21).multiplyScalar(join));
+ S.mouth.position.copy(end);S.mouth.scale.set(.043,.038,.045).multiplyScalar(join);
+ S.hose.visible=join>.01;if(S.hose.visible)S.hose.bend(back,b,d,end,()=>.037*join);
+ S.hoseJuice.visible=t>1.15&&t<5.86;
+ if(S.hoseJuice.visible)S.hoseJuice.bend(back,b,d,end,u=>.029*(.9+.1*Math.cos(u*22-t*20))*smooth(1.15,1.35,t-u*.34)*(1-smooth(5.27,5.48,t-u*.37)));
+ S.stream.visible=t>.74&&t<5.49;
+ if(S.stream.visible){
+  const source=G.worldToLocal(S.root.localToWorld(V(0,.10+1.6*(1-drain),0)));
+  const start=source.clone().lerp(tip,smooth(5.12,5.49,t));
+
+  const elbow=start.clone().lerp(tip,.28).add(V(.14*pulse,.20,.03).multiplyScalar(1-drain));
+  const bend=tip.clone().lerp(start,.23).add(V(.05,-.08,.12).multiplyScalar(1-drain));
+  S.stream.bend(start,elbow,bend,tip,u=>(.056+(.14/s)*(1-u)**2*(1-drain))*(1+.13*Math.cos(t*16-27*u))*smooth(.74,.87,t-u*.28)*(1-smooth(5.13,5.49,t)));
+ }
+ if(!S.lastPull&&t>3.64){
+  S.lastPull=true;const ac=audio();if(ac)synthNoise(ac,ac.currentTime,1.85,390,1450,1.8,.14);
+ }
+ if(!S.gulp&&t>5.28){
+  S.gulp=true;const ac=audio();if(ac)synthTone(ac,ac.currentTime,.32,530,115,.07);
+ }
+ return drain;
+}
+function kapStormReady(a){
+ const A=kapinala;
+ return !!(a&&A.active&&A.phase==='visit'&&!A.returning&&!A.moonVisit&&!A.moonPending&&!a.home&&!a.outhouse&&!a.islandTravel&&A.magic?.actor!==a);
+}
+function kapStormNear(a){
+ if(!kapStormReady(a)||!kapNatureIdle(a)||a.errand||a.island)return false;
+ const d=Math.hypot(a.floor.x-KAP_SAUCE.x,a.floor.z-KAP_SAUCE.z);
+ return d>=1.15&&d<=3.18;
+}
+function kapStormUI(){
+ const a=kapActor(),S=kapinala.storm,ready=kapStormReady(a),near=kapStormNear(a);
+ const kind=!ready?'':!S||S.phase==='off'?(a.entity===kids[0]?'storm':''):S.phase==='vortex'?(near?'slurp':'storm-go'):'';
+ for(const id of ['storm','storm-go','slurp']){
+  const b=$('kap-'+id);
+  if(id===kind&&b.hidden)$('kap-tools').scrollLeft=0;
+  const hide=id!==kind,disable=hide||id==='storm-go'&&!kapNatureIdle(a);
+  if(b.hidden!==hide)b.hidden=hide;
+  if(b.disabled!==disable)b.disabled=disable;
+ }
+}
+function kapStormView(S,close=false){
+ const A=kapinala;if(A.walkMarker)A.walkMarker.visible=false;A.cameraManual=false;A.place='storm';A.zoom=1;
+ S.close=close;A.goal=kapView('storm');
+}
+function kapStormShot(S){
+ const p=S.root.position,a=S.owner,portrait=Math.min(1,aspect);
+ let center=p.clone().add(V(1.28,2.20,-.6)),th=.24,ph=1.34,r=Math.max(13.45,7.15/portrait);
+ if(S.close&&a){
+  const u=smooth(1.35,5.25,S.sip),v=a.floor.clone().sub(p),size=a.entity.cfg.H;
+  center.lerpVectors(p,a.floor,.48+.41*u);center.y+=2.05*(1-u)+size*.48*u;
+  th=Math.atan2(v.x,v.z)-1.97;ph=1.40;
+  r=Math.max(13.4,5.9/portrait)*(1-u)+Math.max(size*3.1,1.74/portrait)*u;
+ }
+ return {tx:center.x,ty:center.y,tz:center.z,r,th:th+Math.round(((kapinala.cur?.th??th)-th)/(2*PI))*2*PI,ph,view:'storm'};
+}
+function kapStormStart(){
+ const A=kapinala,a=kapActor();
+ if(!kapStormReady(a)||a.entity!==kids[0]||A.storm&&A.storm.phase!=='off')return;
+ const S=A.storm||kapStormBuild();S.time=0;S.phase='rain';S.root.visible=true;S.funnel.visible=false;
+ kapStormView(S);kapStormStep(0);kapUI();
+ kapMessage('Elea kutsui spagettimyrskyn! Taivaalta sataa spagettia!');
+ const ac=audio();if(ac)synthNoise(ac,ac.currentTime,2.3,420,2100,.9,.13);
+}
+function kapStormGo(){
+ const A=kapinala,S=A.storm,a=kapActor();
+ if(S?.phase!=='vortex'||!kapStormReady(a))return;
+ if(kapStormNear(a)){kapStormView(S);kapMessage('Paina ”Imaise ketsuppi”, niin saat avaruusimurin.');return;}
+  
+ const p=S.root.position;
+ for(const angle of [1.73,2.27,1.19,2.81,.65,3.35,.11,3.89,-.43,4.43]){
+  const target=p.clone().add(V(2.64*Math.sin(angle),0,2.64*Math.cos(angle)));
+  if(A.actors.some(b=>b!==a&&(b.motion?.points.at(-1)||b.floor).distanceTo(target)<.98))continue;
+  if(!kapGoPoint(target))continue;
+  if(a.motion?.place==='roam')a.motion.toStorm=true;
+  kapStormView(S);kapMessage(a.entity.name+' lähtee kohti ketsuppitornadoa.');return;
+ }
+}
+function kapStormSlurp(){
+ const A=kapinala,a=kapActor(),S=A.storm;
+ if(S?.phase!=='vortex'||!kapStormNear(a))return;
+ if(!S.gear)kapStormVacuum(S);
+ S.phase='drain';S.owner=a;S.sip=0;S.gulp=S.lastPull=false;
+ a.entity.g.rotation.y=Math.atan2(S.root.position.x-a.floor.x,S.root.position.z-a.floor.z);
+ kapStormView(S,true);kapMessage(a.entity.name+' imaisee ketsupin avaruusimurilla!');kapUI();
+ const ac=audio();if(ac)synthNoise(ac,ac.currentTime,2.4,160,980,1.6,.24);
+}
+function kapStormRelease(S,done){
+ const a=S.owner;
+ if(a){kapHomeRestorePose(a);if(a.candyProp&&a.candy)a.candyProp.visible=true;}
+ S.owner=null;S.phase=done?'off':'vortex';S.gear.visible=S.stream.visible=S.vacuum.visible=false;S.root.visible=!done;
+ if(!done){kapStormWhirl(S,0);if(kapinala.place==='storm'&&!kapinala.cameraManual)kapStormView(S);}
+}
+function kapStormPause(){
+ const S=kapinala.storm;if(!S)return;
+ if(S.owner)kapStormRelease(S,S.sip>=5.85);
+ S.root.visible=false;
+}
+function kapStormStep(dt){
+ const A=kapinala,S=A.storm;
+ if(!S||S.phase==='off'||A.phase!=='visit')return;
+ S.time+=dt;
+ if(S.phase==='rain'&&S.time>=KAP_SAUCE.rain){
+  S.phase='vortex';
+  if(A.place==='storm'){
+   kapMessage('Ketsuppitornado! Napauta pyörrettä tai valitse ”Tornadon luo”.');
+   const ac=audio();if(ac)synthNoise(ac,ac.currentTime,1.65,720,135,.86,.21);
+  }
+ }
+ S.root.visible=!A.home?.g.visible;
+ const a=S.owner;
+ if(a&&(!kapStormNear(a)||a.candy?.eating)){kapStormRelease(S,S.sip>=5.85);return;}
+ kapStormRain(S,S.time);kapStormWhirl(S,a?kapStormDrink(S,dt):0);
+ if(!a)return;
+ if(a===kapActor()&&A.place==='storm'&&!A.cameraManual&&!still)A.goal=kapStormShot(S);
+ if(S.sip>=6.52){
+  kapStormRelease(S,true);
+  if(a===kapActor())kapMessage('Viimeinenkin pisara! '+a.entity.name+' imaisi koko tornadon.');
+  if(A.place==='storm'&&!A.cameraManual)kapStormView(S);
+ }
+}
+
 function kapCanStart(){const k=kids[selKid];return !kids.some(softNap)&&!kapinala.active&&(k===kids[0]||k===aada)&&['drive','sit'].includes(k.state)&&k.loc?.kind==='cockpit'&&polarAvailable()&&!polar.active&&!polarPlay.active&&!yellowHouseHorse.lift&&$('curtain').hidden;}
 function kapMessage(text){$('kap-message').textContent=text;}
 function kapPhase(phase){kapinala.phase=phase;kapinala.time=0;kapinala.history.push(phase);kapUI();}
@@ -17377,6 +17672,7 @@ function kapOpen(){
 }
 function kapView(place='all'){
  const A=kapinala;let center,radius,th=.18,ph=1.35;
+ if(place==='storm'&&A.storm)return kapStormShot(A.storm);
  if(place==='spruce'){const T=A.spruce,a=kapActor();if(A.spruceClose&&a){center=(A.spruceFocus||a.floor).clone().add(V(0,.82,0));radius=2.8;th=1.8;ph=1.51;}else{center=V(T.x,T.base+12,T.z);radius=17;th=.45;ph=1.18;}}
  else if(place==='phoenix'){
   const P=A.phoenix;
@@ -17407,7 +17703,7 @@ function kapCameraFloor(x,z){
 }
  
  
-function kapCameraFocus(c){const floor=kapCameraFloor(c.tx,c.tz),height=Math.max(.20,c.ty-floor),view=c.view||kapinala.place,nearHeight=height<=1.2?height:1.2+.3*(1-Math.exp(-(height-1.2)/.3)),close=['home','inside','top','climb','phoenix','outhouse'].includes(view)?height:nearHeight+(height-nearHeight)*smooth(4,80,c.r);return V(c.tx,floor+close,c.tz);}
+function kapCameraFocus(c){const floor=kapCameraFloor(c.tx,c.tz),height=Math.max(.20,c.ty-floor),view=c.view||kapinala.place,nearHeight=height<=1.2?height:1.2+.3*(1-Math.exp(-(height-1.2)/.3)),close=['home','inside','top','climb','phoenix','outhouse','storm'].includes(view)?height:nearHeight+(height-nearHeight)*smooth(4,80,c.r);return V(c.tx,floor+close,c.tz);}
 function kapCameraSafe(C,focus){const A=kapinala,c=A.cur;C.position.set(focus.x+c.r*Math.sin(c.ph)*Math.sin(c.th),focus.y+c.r*Math.cos(c.ph),focus.z+c.r*Math.sin(c.ph)*Math.cos(c.th));let floor=-Infinity;if(c.r<PLUTO_RADIUS*1.6)for(const [dx,dz]of [[0,0],[.55,0],[-.55,0],[0,.55],[0,-.55],[.4,.4],[-.4,.4],[.4,-.4],[-.4,-.4]])floor=Math.max(floor,kapCameraFloor(C.position.x+dx,C.position.z+dz));C.position.y=Math.max(C.position.y,floor+.65);const radial=C.position.clone().sub(A.planetCentre),radius=radial.length();if(radius<PLUTO_RADIUS+.65)C.position.copy(A.planetCentre).addScaledVector(radial.normalize(),PLUTO_RADIUS+.65);A.cameraFocus=focus.clone();}
 function kapCamera(dt){
  const A=kapinala,C=A.camera;if(!A.goal)return;orbitStep(A.cur,A.goal,dt);A.cur.view=A.goal.view||A.place;const c=A.cur,view=c.view,space=smooth(1300,7500,c.r),focus=kapCameraFocus(c);
@@ -17480,7 +17776,11 @@ function kapMotion(a,dt){
   const step=Math.min(distance,length-M.u);M.u+=step;M.walked+=step;distance-=step;const u=length?M.u/length:1;a.floor.copy(from).lerp(to,u);if(!M.home&&!M.fly)a.floor.y=kapWalkingHeight(a.floor.x,a.floor.z);a.entity.g.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);kapPose(a,1);if(M.fly)kapFlyingPose(a);if(A.bridgeOwner===a&&(a.floor.x<7||a.floor.x>23)&&Math.abs(a.floor.z-4)>1)A.bridgeOwner=null;
   if(u>=1-.000001){M.index++;M.u=0;}
  }
- if(M.index>=M.points.length){a.place=M.place;a.motion=null;if(A.treeOwner===a&&!['inside','top'].includes(a.place))A.treeOwner=null;A.motions.delete(a.entity);if(A.bridgeOwner===a)A.bridgeOwner=null;kapPose(a,0);if(a.place==='phoenix'&&!a.pending){const p=A.phoenix.perch;a.entity.g.rotation.y=Math.atan2(p.x-a.floor.x,p.z-a.floor.z);}if(a.pending){const next=a.pending;a.pending=null;kapGo(next,a.entity,true);}else if(!A.returning&&!a.outhouse&&a.entity===kids[selKid]){A.place=a.place;if(!A.cameraManual)A.goal=kapView(A.place);if(a.place==='phoenix')kapPhoenixArrival();else kapMessage(a.place==='dust'?'Taikapölypuu odottaa. Kosketa taikapölyä, niin siivet kasvavat selkään.':a.place==='shore'?'Kultaisessa vedessä ui pinkkejä vesilintuja. Kyltissä lukee: Älä ruoki vesilintuja.':a.place==='inside'?'Tikkaat kulkevat onton puun sisällä.':a.entity.name+' on perillä.');}if(M.arrive&&!a.motion&&!a.climb&&!a.transition)M.arrive();if(a===kapActor()&&!a.motion&&!a.home&&kapSpruceCovered(a.floor))kapSpruceView(a,true);kapUI();}
+ if(M.index>=M.points.length){a.place=M.place;a.motion=null;if(A.treeOwner===a&&!['inside','top'].includes(a.place))A.treeOwner=null;A.motions.delete(a.entity);if(A.bridgeOwner===a)A.bridgeOwner=null;kapPose(a,0);if(a.place==='phoenix'&&!a.pending){const p=A.phoenix.perch;a.entity.g.rotation.y=Math.atan2(p.x-a.floor.x,p.z-a.floor.z);}if(a.pending){const next=a.pending;a.pending=null;kapGo(next,a.entity,true);}else if(!A.returning&&!a.outhouse&&a.entity===kids[selKid]){A.place=a.place;if(!A.cameraManual)A.goal=kapView(A.place);if(M.toStorm&&A.storm?.phase==='vortex'&&kapStormNear(a)){
+  a.entity.g.rotation.y=Math.atan2(KAP_SAUCE.x-a.floor.x,KAP_SAUCE.z-a.floor.z);
+  if(!A.cameraManual)kapStormView(A.storm);
+  kapMessage('Nyt voit imaista ketsupin avaruusimurilla!');
+ }else if(a.place==='phoenix')kapPhoenixArrival();else kapMessage(a.place==='dust'?'Taikapölypuu odottaa. Kosketa taikapölyä, niin siivet kasvavat selkään.':a.place==='shore'?'Kultaisessa vedessä ui pinkkejä vesilintuja. Kyltissä lukee: Älä ruoki vesilintuja.':a.place==='inside'?'Tikkaat kulkevat onton puun sisällä.':a.entity.name+' on perillä.');}if(M.arrive&&!a.motion&&!a.climb&&!a.transition)M.arrive();if(a===kapActor()&&!a.motion&&!a.home&&kapSpruceCovered(a.floor))kapSpruceView(a,true);kapUI();}
 }
 function kapWings(k){
  if(k.kapWings)return k.kapWings;const g=k.kapWings=new THREE.Group();g.name='Taikapölyn kasvattamat siivet';g.position.set(0,k.cfg.chest,-.20);g.scale.setScalar(k.cfg.H/1.36);k.g.add(g);
@@ -17989,10 +18289,10 @@ function kapReturn(){
  const A=kapinala;if(!A.active||A.returning)return;
  if(A.moonVisit)return kapMoonBack();
  if(A.moonPending){A.moonPending=null;kapMessage('Kuulento keskeytettiin.');kapUI();return;}
- kapNatureReset();kapMealCancel();if(!['visit','reveal'].includes(A.phase)){kapClose();return;}if(A.magic){A.magic=null;A.dust.visible=false;}A.returning=true;kapOuthouseStopSound();kapPhoenixReturn();kapPhase('gather');kapMessage('Palataan taloautolle. Riippusilta ylitetään yksi kerrallaan katse eteenpäin.');for(const a of A.actors){a.waitDoor=null;a.waitExit=null;a.homePending=null;a.candy=null;a.candyTaking=null;if(a.candyProp)a.candyProp.visible=false;kapGo('yard',a.entity,true);}
+ kapStormPause();kapNatureReset();kapMealCancel();if(!['visit','reveal'].includes(A.phase)){kapClose();return;}if(A.magic){A.magic=null;A.dust.visible=false;}A.returning=true;kapOuthouseStopSound();kapPhoenixReturn();kapPhase('gather');kapMessage('Palataan taloautolle. Riippusilta ylitetään yksi kerrallaan katse eteenpäin.');for(const a of A.actors){a.waitDoor=null;a.waitExit=null;a.homePending=null;a.candy=null;a.candyTaking=null;if(a.candyProp)a.candyProp.visible=false;kapGo('yard',a.entity,true);}
 }
 function kapClose(){
- const A=kapinala;if(!A.active)return;if(A.moonVisit)kapMoonRestore();A.moonPending=null;kapNatureReset(true);kapOuthouseReset();kapMealCancel();A.active=false;for(const a of A.actors){a.waitDoor=null;a.waitExit=null;a.candy=null;a.candyTaking=null;if(a.candyProp)a.candyProp.visible=false;kapHomeRelease(a);a.home=false;a.transition=null;a.homePending=null;if(a.props)for(const p of Object.values(a.props))p.visible=false;if(a.entity.kapWings)a.entity.kapWings.visible=false;polarActorRestore(a.saved);royalPose(a.entity);}for(const p of A.pets)polarActorRestore(p.saved);A.motions.clear();A.magic=null;A.dust.visible=false;A.bridgeOwner=A.treeOwner=null;A.wings.clear();if(A.home){A.home.g.visible=false;A.home.doorOwner=null;}A.cabin.visible=true;A.phase='off';const S=A.saved;goal={...S.goal};cur={...S.cur};follow=S.follow;tw=S.tw;touched=S.touched;driving=S.driving;selKid=S.selKid;viewArea=S.viewArea;areaKey='-';document.body.classList.remove('in-kapinala');$('kap-ui').hidden=true;$('kap-veil').hidden=true;$('kap-veil').style.opacity=0;A.pointers.clear();A.tap=null;A.pinch=0;A.panCentre=null;pts.clear();down=null;pinch=0;kidButtons();christmasRefreshDate();christmasSetScenery(christmasActive);updateViews();goldenVisualStep();say('Takaisin kotona! Kapinalaan voi lentää uudelleen ohjaamosta.');if(S.focus?.isConnected)S.focus.focus();
+ const A=kapinala;if(!A.active)return;if(A.moonVisit)kapMoonRestore();A.moonPending=null;kapStormPause();kapNatureReset(true);kapOuthouseReset();kapMealCancel();A.active=false;for(const a of A.actors){a.waitDoor=null;a.waitExit=null;a.candy=null;a.candyTaking=null;if(a.candyProp)a.candyProp.visible=false;kapHomeRelease(a);a.home=false;a.transition=null;a.homePending=null;if(a.props)for(const p of Object.values(a.props))p.visible=false;if(a.entity.kapWings)a.entity.kapWings.visible=false;polarActorRestore(a.saved);royalPose(a.entity);}for(const p of A.pets)polarActorRestore(p.saved);A.motions.clear();A.magic=null;A.dust.visible=false;A.bridgeOwner=A.treeOwner=null;A.wings.clear();if(A.home){A.home.g.visible=false;A.home.doorOwner=null;}A.cabin.visible=true;A.phase='off';const S=A.saved;goal={...S.goal};cur={...S.cur};follow=S.follow;tw=S.tw;touched=S.touched;driving=S.driving;selKid=S.selKid;viewArea=S.viewArea;areaKey='-';document.body.classList.remove('in-kapinala');$('kap-ui').hidden=true;$('kap-veil').hidden=true;$('kap-veil').style.opacity=0;A.pointers.clear();A.tap=null;A.pinch=0;A.panCentre=null;pts.clear();down=null;pinch=0;kidButtons();christmasRefreshDate();christmasSetScenery(christmasActive);updateViews();goldenVisualStep();say('Takaisin kotona! Kapinalaan voi lentää uudelleen ohjaamosta.');if(S.focus?.isConnected)S.focus.focus();
 }
 function kapFlightSetup(back=false){const A=kapinala;if(!back)christmasSetScenery(false);A.flight.add(A.car);A.car.scale.setScalar(1);A.car.rotation.set(0,0,0);A.flightBack=back;kapPhase(back?'inbound':'outbound');kapFlightPose();}
 function kapFlightPose(){
@@ -18011,7 +18311,7 @@ function kapStep(dt){
   A.treeFront.visible=!kapActor()?.climb&&!['inside','top'].includes(kapActor()?.place);for(const a of A.actors){if(a.transition)kapHomeTransition(a,dt);else if(a.climb)kapClimbStep(a,dt);else if(a.motion)kapMotion(a,dt);else kapPose(a,0);kapHomeTick(a,dt);kapCandyTick(a,dt);kapNatureTick(a,dt);
   if(a.pending==='outhouse'&&!a.home&&!a.motion&&!a.transition&&!a.climb&&a.place!=='top'){a.pending=null;kapGo('outhouse',a.entity,true);}
   }kapOuthouseStep(dt);for(const c of kapCandySources())if(c.userData.regrowAt&&A.clock>=c.userData.regrowAt){c.visible=true;delete c.userData.regrowAt;}kapMealTick();kapHomeSync();kapMagicStep(dt);kapPetsStep(dt);kapCottageStep();
-  kapPondStep(dt);kapNatureWorldStep(dt);
+  kapPondStep(dt);kapNatureWorldStep(dt);kapStormStep(dt);
   const launch=A.moonPending;
   if(launch&&['yard','shore'].includes(launch.place)&&kapNatureIdle(launch)&&!launch.home&&!launch.island&&!launch.islandTravel){
     A.moonPending=null;if(launch===kapActor()&&kapMoonStart())return;
@@ -18024,7 +18324,7 @@ function kapStep(dt){
 }
 function kapUI(){
  kapMoonUI();if(kapinala.moonVisit)return;
- kapSpruceUI();kapPhoenixUI();
+ kapSpruceUI();kapPhoenixUI();kapStormUI();
  const na=kapActor();$('kap-pick-berries').hidden=!na||na.home||na.place!=='berry'||!!na.harvest;$('kap-pick-berries').disabled=!na||!!na.errand||!kapNatureIdle(na);$('kap-make-jam').hidden=!na?.harvest;$('kap-make-jam').disabled=!!na?.errand||!!na&&!kapNatureIdle(na);
  const A=kapinala;$('a-pluto').hidden=!kapCanStart();if(!A.active)return;const a=kapActor(),ready=A.phase==='visit'&&!A.returning,busy=!a||kapOuthouseActive(a)||a.motion||a.climb||a.transition||a.candyTaking||a.candy?.eating||a.waitDoor||a.waitExit||A.magic?.actor===a;
  const P=A.phoenix,companion=!!a&&P?.owner===a,shelter=companion?kapPhoenixShelter(a):'';
@@ -18045,7 +18345,12 @@ function kapUI(){
 function kapHomePick(r){const H=kapinala.home;if(!H?.g.visible)return false;const hits=H.targets.map(t=>({t,h:polarVisibleHit(r,t.g)})).filter(x=>x.h).sort((a,b)=>a.h.distance-b.h.distance);if(!hits.length)return false;const {t,h}=hits[0],cover=polarVisibleHit(r,H.g);if(cover&&cover.distance<h.distance-.08)return false;let id=t.seat;
  if(!id&&['sofa','table'].includes(t.action)){const a=kapActor(),places=H.seats.filter(s=>(t.g===H.table?s.kind==='table':s.g===t.g)&&(!s.owner||s.owner===a)&&(!s.mealOwner||s.mealOwner===a));places.sort((a,b)=>h.point.distanceToSquared(V(a.x,a.y,a.z))-h.point.distanceToSquared(V(b.x,b.y,b.z)));if(!places.length){kapMessage('Tässä ei ole vapaata istumapaikkaa.');return true;}id=places[0].id;}
  kapHomeGo(t.action,kids[selKid],id);return true;}
-function kapPick(x,y){const A=kapinala;if(A.phase!=='visit')return;const r=new THREE.Raycaster(),rc=canvas.getBoundingClientRect();r.setFromCamera(new THREE.Vector2((x-rc.left)/rc.width*2-1,1-(y-rc.top)/rc.height*2),A.camera);if(!kapActor()?.home&&kapNaturePick(r))return;if(kapActor()?.home){const actors=A.actors.filter(a=>a.home).map(a=>({a,h:polarVisibleHit(r,a.entity.g)})).filter(x=>x.h).sort((a,b)=>a.h.distance-b.h.distance);const cover=polarVisibleHit(r,A.home.g);if(actors[0]&&(!cover||actors[0].h.distance<cover.distance+.03)){const picked=actors[0].a;if(picked===kapActor()&&picked.seat&&picked.tea?.ready&&picked.tea.time===null){const cup=polarVisibleHit(r,picked.props.cup);if(cup&&cup.distance<=actors[0].h.distance+.03){kapHomeGo('tea');return;}}kapSelect(picked.entity.i);return;}kapHomePick(r);return;}const candidates=[];for(const [id,obj] of [['sweet',A.sweet],['dust',A.dustTree],['shore',A.pond],['berry',A.berry],['tree',A.tree],['door',A.cabin],['outhouse',A.outhouse.g]]){const hit=polarVisibleHit(r,obj),hits=hit?[hit]:[];if(hits.length)candidates.push({id,d:hits[0].distance});}for(const a of A.actors){const hit=polarVisibleHit(r,a.entity.g);if(hit)candidates.push({kid:a.entity.i,d:hit.distance});}candidates.sort((a,b)=>a.d-b.d);const hit=candidates[0],ground=polarVisibleHit(r,A.surface);if(!hit||ground&&ground.distance<hit.d-.06){if(ground)kapGoPoint(ground.point);return;}if(hit.kid!==undefined)kapSelect(hit.kid);else if(hit.id==='sweet'&&kapActor()?.place==='sweet'&&!kapActor()?.motion)kapTakeCandy();else if(hit.id==='door')kapHomeGo();else if(hit.id==='dust'&&kapActor()?.place==='dust')kapMagic();else if(hit.id==='tree'&&kapActor()?.place==='tree')kapGo('inside');else kapGo(hit.id);}
+function kapPick(x,y){const A=kapinala;if(A.phase!=='visit')return;const r=new THREE.Raycaster(),rc=canvas.getBoundingClientRect();r.setFromCamera(new THREE.Vector2((x-rc.left)/rc.width*2-1,1-(y-rc.top)/rc.height*2),A.camera);if(!kapActor()?.home&&kapNaturePick(r))return;if(kapActor()?.home){const actors=A.actors.filter(a=>a.home).map(a=>({a,h:polarVisibleHit(r,a.entity.g)})).filter(x=>x.h).sort((a,b)=>a.h.distance-b.h.distance);const cover=polarVisibleHit(r,A.home.g);if(actors[0]&&(!cover||actors[0].h.distance<cover.distance+.03)){const picked=actors[0].a;if(picked===kapActor()&&picked.seat&&picked.tea?.ready&&picked.tea.time===null){const cup=polarVisibleHit(r,picked.props.cup);if(cup&&cup.distance<=actors[0].h.distance+.03){kapHomeGo('tea');return;}}kapSelect(picked.entity.i);return;}kapHomePick(r);return;}const candidates=[];
+ if(A.storm?.phase==='vortex'){const h=polarVisibleHit(r,A.storm.core);if(h)candidates.push({id:'storm',d:h.distance});}
+ for(const [id,obj] of [['sweet',A.sweet],['dust',A.dustTree],['shore',A.pond],['berry',A.berry],['tree',A.tree],['door',A.cabin],['outhouse',A.outhouse.g]]){const hit=polarVisibleHit(r,obj),hits=hit?[hit]:[];if(hits.length)candidates.push({id,d:hits[0].distance});}for(const a of A.actors){const hit=polarVisibleHit(r,a.entity.g);if(hit)candidates.push({kid:a.entity.i,d:hit.distance});}candidates.sort((a,b)=>a.d-b.d);const hit=candidates[0],ground=polarVisibleHit(r,A.surface);if(!hit||ground&&ground.distance<hit.d-.06){if(ground)kapGoPoint(ground.point);return;}if(hit.kid!==undefined)kapSelect(hit.kid);else if(hit.id==='storm')kapStormGo();else if(hit.id==='sweet'&&kapActor()?.place==='sweet'&&!kapActor()?.motion)kapTakeCandy();else if(hit.id==='door')kapHomeGo();else if(hit.id==='dust'&&kapActor()?.place==='dust')kapMagic();else if(hit.id==='tree'&&kapActor()?.place==='tree')kapGo('inside');else kapGo(hit.id);}
+$('kap-storm').addEventListener('click',kapStormStart);
+$('kap-storm-go').addEventListener('click',kapStormGo);
+$('kap-slurp').addEventListener('click',kapStormSlurp);
 $('kap-phoenix-call').addEventListener('click',kapPhoenixCall);
 $('kap-outhouse').addEventListener('click',()=>{audio();kapGo('outhouse');});
 $('kap-pick-berries').addEventListener('click',()=>kapNatureStart('berries'));$('kap-make-jam').addEventListener('click',()=>kapNatureStart('jam'));
