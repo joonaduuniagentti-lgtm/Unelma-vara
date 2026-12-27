@@ -16772,7 +16772,7 @@ function kapGoPoint(point,k=kids[selKid],internal=false){
  if(!internal&&kapPhoenixQueue(a,()=>kapGoPoint(target,k)))return true;
  if(kapOuthouseDefer(a,()=>kapGoPoint(target,k,internal)))return true;
  if(!internal)kapNatureCancel(a);
- if(a.home)return kapHomeExit(a,{point:target});if(a.motion||a.transition||a.climb||['inside','top'].includes(a.place)){a.pending={point:target};if(a.place==='top'&&!a.climb)kapClimb(false,a);else if(a.place==='inside'){kapGo('tree',k,true);a.pending={point:target};}return true;}
+ if(a.home)return kapHomeExit(a,{point:target});if(a.motion||a.transition||a.climb||['inside','top'].includes(a.place)){a.pending={point:target};if(a.place==='top'&&!a.climb)kapClimb(false,a);else if(a.place==='inside'&&!a.motion&&!a.climb&&!a.transition){kapGo('tree',k,true);a.pending={point:target};}return true;}
  const bank=p=>p.x>15;let origin=a.floor,prefix=null;if(!kapOutdoorValid(origin.x,origin.z)){const choices=Object.values(A.nodes).filter(p=>bank(p)===bank(origin)&&kapOutdoorValid(p.x,p.z)).sort((p,q)=>p.distanceToSquared(origin)-q.distanceToSquared(origin));if(choices[0]){prefix=kapRoute(origin,choices[0]);origin=choices[0];}}let path;if(bank(origin)===bank(target))path=kapOutdoorPath(origin,target);else{const from=bank(origin)?KAP.dust:KAP.yard,to=bank(target)?KAP.dust:KAP.yard,p=kapOutdoorPath(origin,from),q=kapOutdoorPath(to,target);if(p&&q)path=[...p,...kapRoute(from,to).slice(1),...q.slice(1)];}if(path&&prefix)path=[...prefix,...path.slice(1)];
  if(!path){kapMessage('Tuohon kohtaan ei löydy avointa kulkureittiä. Valitse hieman toinen paikka.');return false;}
  const distance=path.reduce((n,p,i)=>n+(i?p.distanceTo(path[i-1]):0),0),fly=A.wings.has(k)&&distance>15;
@@ -17257,13 +17257,13 @@ function kapNatureCancel(a){const Q=kapinala.nature;if(!a||!Q)return;const E=a.e
  if(Q.berryOwner===a){Q.berryOwner=null;Q.berryFruit.forEach(f=>{f.position.copy(f.userData.home);f.visible=true;});}if(Q.jamOwner===a){Q.jamOwner=null;const H=kapinala.home;if(H){H.jamPot.visible=H.jamLiquid.visible=H.jamSpoon.visible=H.jamFruit.visible=false;H.pan.visible=true;if(H.cook===a){H.cook=a.cookRise>.01?a:null;H.step.visible=a.cookRise>.01;}}if(a.activity?.kind==='jam')a.activity=null;}
  if(Q.canOwner===a){Q.stream.visible=false;if(a.waterRise>.03&&!Q.hardReset){a.transition={kind:'stepdown',time:0,from:a.floor.clone(),to:a.floor.clone().add(V(0,0,.25)),rise:a.waterRise,then:()=>{a.waterRise=0;if(Q.canOwner===a){Q.canOwner=null;kapNatureResetCan();}}};}else{a.waterRise=0;Q.canOwner=null;kapNatureResetCan();}}if(E.resource?.owner===a)E.resource.owner=null;kapHomeRestorePose(a);
 }
-function kapNatureIdle(a){return !kapOuthouseActive(a)&&!a.motion&&!a.transition&&!a.climb&&!a.homePending&&!a.waitDoor&&a.waitExit==null&&!a.candyTaking&&!a.candy?.eating;}
+function kapNatureIdle(a){return !kapOuthouseActive(a)&&!a.treeWait&&!a.motion&&!a.transition&&!a.climb&&!a.homePending&&!a.waitDoor&&a.waitExit==null&&!a.candyTaking&&!a.candy?.eating;}
 function kapNatureFocus(a,p,r=3.2){const A=kapinala;if(a!==kapActor()||A.cameraManual)return;A.natureFocus={p:p.clone(),r};A.place='nature';A.goal=kapView('nature');}
 function kapNatureTravel(a,E,s){const A=kapinala,arrive=()=>{if(a.errand!==E)return;if(a===kapActor()&&A.walkMarker)A.walkMarker.visible=false;E.stage='act';E.time=0;a.entity.g.rotation.y=s.yaw??a.entity.g.rotation.y;if(s.home)kapHomeCamera(a,'kitchen');else kapNatureFocus(a,(s.focus||s.to).clone().add(V(0,.6,0)),s.radius||2.4);};
  if(s.home&&!a.home){A.natureCommand=true;kapHomeGo('enter',a.entity,null,true);A.natureCommand=false;return;}
  if(!s.home&&a.home){kapHomeExit(a,{point:s.to});return;}
  if(s.home){kapHomeStand(a,()=>{const path=kapHomePath(a,s.to);if(!path){kapNatureCancel(a);kapMessage('Keittiön reitti ei vapautunut. Yritä uudelleen.');return;}kapLocalMotion(a,path,'home',arrive);kapHomeCamera(a,'all');});}
- else{if(!kapGoPoint(s.to,a.entity,true)){kapNatureCancel(a);kapMessage('Tuohon paikkaan ei nyt löydy kulkureittiä.');return;}a.motion.arrive=arrive;}
+ else{if(!kapGoPoint(s.to,a.entity,true)){kapNatureCancel(a);kapMessage('Tuohon paikkaan ei nyt löydy kulkureittiä.');return;}if(a.motion&&a.motion.place==='roam')a.motion.arrive=arrive;}
  E.stage='moving';
 }
 function kapNatureStart(kind,k=kids[selKid],id=null){const A=kapinala,a=kapActor(k),Q=A.nature;if(!a||A.phase!=='visit'||A.returning||A.magic?.actor===a)return false;
@@ -17666,7 +17666,7 @@ function kapHideProps(k){for(const prop of [...(k.christmasFood?.utensils||[]),k
 function kapOpen(){
  kapNatureVisit();kapOuthouseReset();
  const A=kapinala;kapParkCar();
- A.actors.forEach((a,i)=>{const k=a.entity;A.world.add(k.g);k.g.visible=true;k.state='kapinala';k.g.scale.copy(a.saved.model.all[0].s);kapHideProps(k);a.floor=KAP.yard.clone().add(V((i%4-1.5)*1.2,0,Math.floor(i/4)*1.7));a.place='yard';a.motion=null;a.climb=null;a.pending=null;a.home=false;a.cookRise=0;a.seat=null;a.reserved=null;a.activity=null;a.transition=null;a.homePending=null;a.waitDoor=null;a.waitExit=null;a.candy=null;a.candyTaking=null;if(a.candyProp)a.candyProp.visible=false;k.g.position.copy(a.floor);k.g.rotation.set(0,0,0);kapPose(a,0);});
+ A.actors.forEach((a,i)=>{const k=a.entity;A.world.add(k.g);k.g.visible=true;k.state='kapinala';k.g.scale.copy(a.saved.model.all[0].s);kapHideProps(k);a.floor=KAP.yard.clone().add(V((i%4-1.5)*1.2,0,Math.floor(i/4)*1.7));a.place='yard';a.motion=null;a.climb=null;a.pending=null;a.treeWait=null;a.home=false;a.cookRise=0;a.seat=null;a.reserved=null;a.activity=null;a.transition=null;a.homePending=null;a.waitDoor=null;a.waitExit=null;a.candy=null;a.candyTaking=null;if(a.candyProp)a.candyProp.visible=false;k.g.position.copy(a.floor);k.g.rotation.set(0,0,0);kapPose(a,0);});
  A.pets.forEach(p=>{A.world.add(p.entity.g);p.entity.g.visible=true;p.entity.bal.visible=false;if(p.entity.helmet)p.entity.helmet.visible=false;if(p.entity.spr)p.entity.spr.visible=false;p.entity.g.position.copy(A.actors.find(a=>a.entity===p.owner)?.floor||KAP.yard);});
  if(A.walkMarker)A.walkMarker.visible=false;for(const c of kapCandySources()){c.visible=true;delete c.userData.regrowAt;}if(A.home){for(const s of A.home.seats)s.owner=null;A.home.cook=null;A.home.doorOwner=null;}kapHomeSync();A.place='yard';A.goal=kapView('yard');A.cur={...A.goal};kapCamera(1);kapPhase('reveal');kapMessage('Tervetuloa Kapinalaan! Taloauto jää olkikattomökin pihaan.');
 }
@@ -17717,7 +17717,7 @@ function kapCamera(dt){
  const cutaway=['inside','top','climb'].includes(view)&&c.r<450,crownAngle=Math.atan2(C.position.x-KAP_TREE.x,C.position.z-KAP_TREE.z);for(const sector of A.heroCrownSectors)sector.g.visible=!(cutaway&&Math.cos(sector.angle-crownAngle)>.35);
  $('kap-ground').hidden=c.r<1300;
 }
-function kapSelect(i){if(!kapinala.active||kapinala.moonVisit||!kids[i])return;const old=kapActor();if(i!==selKid)kapinala.moonPending=null;selKid=i;const a=kapActor();if(a?.home){kapHomeView();}else if(a?.outhouse){kapOuthouseCamera(a,true);}else if(old?.home){kapinala.cameraManual=false;kapinala.place=a?.place||'yard';kapinala.goal=kapView(kapinala.place);}kapHomeSync();kapUI();kapMessage(kids[i].name+' tutkii Kapinalaa'+(a?.place==='top'?' onton puun ikkunatasanteelta.':'.'));}
+function kapSelect(i){if(!kapinala.active||kapinala.moonVisit||!kids[i])return;const old=kapActor();if(i!==selKid)kapinala.moonPending=null;selKid=i;const a=kapActor();if(a?.home){kapHomeView();}else if(a?.outhouse){kapOuthouseCamera(a,true);}else if(a?.climb||old?.climb||['inside','top'].includes(a?.place)||['inside','top'].includes(old?.place)||old?.home){kapinala.cameraManual=false;kapinala.place=a?.climb?'climb':a?.place||'yard';kapinala.goal=kapView(kapinala.place);}kapHomeSync();kapUI();kapMessage(kids[i].name+' tutkii Kapinalaa'+(a?.place==='top'?' onton puun ikkunatasanteelta.':'.'));}
 function kapHomeView(){const a=kapActor();kapinala.homeFocus=a?.activity?.kind==='pour'?'tea':a?.activity?.kind==='cook'?'kitchen':a?.activity?.kind==='read'?'read':a?.tea?.ready&&a.tea.time!==null?'sip':a?.seat?.kind||'all';kapinala.cameraManual=false;kapinala.place='home';kapinala.goal=kapView('home');}
 function kapActor(k=kids[selKid]){return kapinala.actors.find(a=>a.entity===k);}
 function kapPose(a,walk=0,climb=false){
@@ -17746,6 +17746,7 @@ function kapGo(place,k=kids[selKid],internal=false){
  if(a&&KAP[place]&&kapOuthouseDefer(a,()=>kapGo(place,k,internal)))return true;
  if(a&&!internal){a.waitDoor=null;a.waitExit=null;a.homePending=null;}if(a?.home){if(place!=='outhouse'&&!internal&&golden.active&&[golden.leader,golden.follower].includes(k)){const other=k===golden.leader?golden.follower:golden.leader;kapGo(place,other,true);}return kapHomeExit(a,place);}if(!a||(a.candyTaking||a.candy?.eating)||!['visit','gather'].includes(A.phase)||!KAP[place]||A.returning&&!internal||A.magic?.actor===a)return false;
  if(a.climb||a.place==='top'){a.pending=place;if(!a.climb)kapClimb(false,a);return true;}
+ a.treeWait=null;
  if(a.motion||place==='outhouse'&&a.transition){a.pending=place;return true;}
  if(place==='phoenix'&&kapPhoenixNear(a)){
   a.place='phoenix';
@@ -17755,9 +17756,18 @@ function kapGo(place,k=kids[selKid],internal=false){
   if(!internal&&golden.active&&[golden.leader,golden.follower].includes(k)){const other=k===golden.leader?golden.follower:golden.leader;kapGo(place,other,true);}
   kapUI();return true;
  }
- if(place==='inside'&&A.treeOwner&&A.treeOwner!==a){kapMessage('Odota, että onton puun tikkaat vapautuvat.');return false;}
+ if(place==='inside'&&a.place==='inside')return true;
  const target=place==='outhouse'?A.outhouse.ground((k.i%4-1.5)*.90,2.76+Math.floor(k.i/4)*1.40):KAP[place].clone();if(place==='phoenix')target.add(V((k.i%4-1.5)*.58,0,Math.floor(k.i/4)*.76));if(['yard','sweet','forest','shore','berry','dust'].includes(place))target.add(V((k.i%4-1.5)*.85,0,Math.floor(k.i/4)*.85));
- if(place==='door')target.add(V((k.i%4-1.5)*.80,0,Math.floor(k.i/4)*1.0));target.y=kapWalkingHeight(target.x,target.z);let points=kapRoute(a.floor,target);if(!points)return false;const len=points.reduce((n,p,i)=>n+(i?p.distanceTo(points[i-1]):0),0),fly=A.wings.has(k)&&len>15&&!['inside','door','outhouse'].includes(place)&&a.place!=='inside';if(fly)points=kapLiftRoute(points);if(place==='inside')A.treeOwner=a;a.motion={points,index:1,u:0,place,walked:0,fly,total:points.reduce((n,p,i)=>n+(i?p.distanceTo(points[i-1]):0),0)};A.motions.set(k,a.motion);a.pending=null;
+ if(place==='door')target.add(V((k.i%4-1.5)*.80,0,Math.floor(k.i/4)*1.0));target.y=kapWalkingHeight(target.x,target.z);const treeExit=a.place==='inside',treeEntry=place==='inside';
+ let points;
+ if(treeEntry){
+  const path=kapRoute(a.floor,KAP.tree);if(!path)return false;
+  points=[...path,KAP.inside.clone(),...kapTreeWalk(KAP.inside,kapTreeSlot(a,false),false).slice(1)];
+ }else if(treeExit){
+  const path=kapRoute(KAP.tree,target);if(!path)return false;
+  points=[...kapTreeWalk(a.floor,KAP.inside,false),KAP.tree.clone(),...path.slice(1)];
+ }else points=kapRoute(a.floor,target);
+ if(!points)return false;const len=points.reduce((n,p,i)=>n+(i?p.distanceTo(points[i-1]):0),0),fly=A.wings.has(k)&&len>15&&!['inside','door','outhouse'].includes(place)&&a.place!=='inside';if(fly)points=kapLiftRoute(points);a.motion={points,index:1,u:0,place,walked:0,fly,treePass:treeEntry?'enter':treeExit?'exit':null,total:points.reduce((n,p,i)=>n+(i?p.distanceTo(points[i-1]):0),0)};A.motions.set(k,a.motion);a.pending=null;
  if(place==='outhouse'){
   const visit=a.outhouse={phase:'travel',time:0,next:null};
   a.motion.arrive=()=>kapOuthouseArrive(a,visit);
@@ -17771,12 +17781,16 @@ function kapGo(place,k=kids[selKid],internal=false){
 function kapMotion(a,dt){
  const A=kapinala,M=a.motion;if(!M)return;let distance=dt*(M.fly?(a.entity.cfg.baby?4.5:5.8):a.entity.cfg.baby?1.25:2.1);
  while(distance>0&&M.index<M.points.length){const from=M.points[M.index-1],to=M.points[M.index],length=from.distanceTo(to),onBridge=!M.home&&!M.fly&&Math.min(from.x,to.x)>=7.99&&Math.max(from.x,to.x)<=22.01&&Math.abs(from.z-4)<.01&&Math.abs(to.z-4)<.01;
+  if(M.treePass==='exit'&&!M.treeLeft||M.treePass==='enter'&&to.equals(KAP.inside)){
+   if(A.treeOwner&&A.treeOwner!==a){kapPose(a,0);return;}
+   A.treeOwner=a;
+  }
   const entering=!M.home&&!M.fly&&(to.equals(A.nodes.west)&&from.equals(A.nodes.bridgeApproach)||to.equals(A.nodes.east)&&from.equals(A.nodes.bridgeApproachEast));
   if(onBridge||entering){if(A.bridgeOwner&&A.bridgeOwner!==a){kapPose(a,0);return;}const enteringNow=A.bridgeOwner!==a;A.bridgeOwner=a;if(enteringNow&&a===kapActor()&&!A.cameraManual)A.goal=kapView('bridge');}
   const step=Math.min(distance,length-M.u);M.u+=step;M.walked+=step;distance-=step;const u=length?M.u/length:1;a.floor.copy(from).lerp(to,u);if(!M.home&&!M.fly)a.floor.y=kapWalkingHeight(a.floor.x,a.floor.z);a.entity.g.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);kapPose(a,1);if(M.fly)kapFlyingPose(a);if(A.bridgeOwner===a&&(a.floor.x<7||a.floor.x>23)&&Math.abs(a.floor.z-4)>1)A.bridgeOwner=null;
-  if(u>=1-.000001){M.index++;M.u=0;}
+  if(u>=1-.000001){M.index++;M.u=0;if(M.treePass==='exit'&&to.equals(KAP.tree)){M.treeLeft=true;if(A.treeOwner===a)A.treeOwner=null;}}
  }
- if(M.index>=M.points.length){a.place=M.place;a.motion=null;if(A.treeOwner===a&&!['inside','top'].includes(a.place))A.treeOwner=null;A.motions.delete(a.entity);if(A.bridgeOwner===a)A.bridgeOwner=null;kapPose(a,0);if(a.place==='phoenix'&&!a.pending){const p=A.phoenix.perch;a.entity.g.rotation.y=Math.atan2(p.x-a.floor.x,p.z-a.floor.z);}if(a.pending){const next=a.pending;a.pending=null;kapGo(next,a.entity,true);}else if(!A.returning&&!a.outhouse&&a.entity===kids[selKid]){A.place=a.place;if(!A.cameraManual)A.goal=kapView(A.place);if(M.toStorm&&A.storm?.phase==='vortex'&&kapStormNear(a)){
+ if(M.index>=M.points.length){a.place=M.place;a.motion=null;if(A.treeOwner===a)A.treeOwner=null;A.motions.delete(a.entity);if(A.bridgeOwner===a)A.bridgeOwner=null;kapPose(a,0);if(a.place==='phoenix'&&!a.pending){const p=A.phoenix.perch;a.entity.g.rotation.y=Math.atan2(p.x-a.floor.x,p.z-a.floor.z);}if(a.pending){const next=a.pending;a.pending=null;kapGo(next,a.entity,true);}else if(!A.returning&&!a.outhouse&&a.entity===kids[selKid]){A.place=a.place;if(!A.cameraManual)A.goal=kapView(A.place);if(M.toStorm&&A.storm?.phase==='vortex'&&kapStormNear(a)){
   a.entity.g.rotation.y=Math.atan2(KAP_SAUCE.x-a.floor.x,KAP_SAUCE.z-a.floor.z);
   if(!A.cameraManual)kapStormView(A.storm);
   kapMessage('Nyt voit imaista ketsupin avaruusimurilla!');
@@ -17790,18 +17804,89 @@ function kapMagic(){const A=kapinala,a=kapActor();if(A.phase!=='visit'||a?.place
 function kapMagicStep(dt){const A=kapinala,S=A.magic;if(!S)return;S.time+=dt;const k=S.actor.entity,growth=smooth(1.2,4.4,S.time);k.kapWings.visible=growth>0;k.kapWings.scale.setScalar(Math.max(.001,growth)*k.cfg.H/1.36);k.g.rotation.y=Math.atan2(30-S.actor.floor.x,2-S.actor.floor.z);kapPose(S.actor,0);k.kapWings.visible=growth>0;
  for(let i=0;i<A.dust.children.length;i++){const m=A.dust.children[i],u=(S.time*.38+i/54)%1,from=A.dustSources[i%A.dustSources.length].clone(),to=k.g.position.clone().add(V(Math.sin(i*2.4)*.35,k.cfg.chest,-.2));m.position.copy(from).lerp(to,u);m.scale.setScalar(.6+Math.sin(PI*u));}
  if(S.time>=4.8){A.wings.add(k);k.kapWings.visible=true;k.kapWings.scale.setScalar(k.cfg.H/1.36);A.magic=null;A.dust.visible=false;kapMessage(k.name+' sai siivet! Ne taittuvat sillalla ja onton puun sisällä.');kapUI();}}
-function kapClimb(up=true,a=kapActor()){
- const A=kapinala;if(!a||!['visit','gather'].includes(A.phase)||a.motion||a.climb||up&&a.place!=='inside'||!up&&a.place!=='top'||A.treeOwner&&A.treeOwner!==a)return false;
- A.treeOwner=a;a.climb={up,time:0,from:a.floor.clone()};A.cameraManual=false;A.place='climb';A.goal=kapView('climb');kapMessage(up?'Kiipeäminen kulkee onton rungon sisällä.':'Laskeudutaan sisätikkaita takaisin maahan.');kapUI();return true;
+function kapTreeSlot(a,top){
+ const i=a.entity.i,row=Math.floor(i/2),z=[-1.26,-.04,1.12,2.25][row],x=[1.54,1.76,1.64,1.24][row]*(i%2?-1:1),T=KAP_TREE;
+ return V(T.x+x,top?KAP.top.y:kapWalkingHeight(T.x+x,T.z+z),T.z+z);
 }
-function kapClimbStep(a,dt){const S=a.climb;if(!S)return;S.time+=dt;const T=KAP_TREE,u=clamp(S.time/T.climbTime,0,1),height=S.up?Math.min(1,u/.8):1-Math.max(0,(u-.2)/.8),step=S.up?smooth(.8,1,u):1-smooth(0,.2,u),onLadder=S.up?u<.8:u>.2;a.floor.set(T.x,KAP.inside.y+(KAP.top.y-KAP.inside.y)*height,T.z-2.3+4.6*step);a.entity.g.rotation.y=PI*(1-step);kapPose(a,1,onLadder);if(a===kapActor()&&kapinala.place==='climb'&&!kapinala.cameraManual)kapinala.goal.ty=a.floor.y+1.3;if(u===1){a.floor.copy(S.up?KAP.top:KAP.inside);a.place=S.up?'top':'inside';a.climb=null;kapPose(a,0);if(a===kapActor()){kapinala.place=a.place;if(!kapinala.cameraManual)kapinala.goal=kapView(a.place);}if(a.pending){const p=a.pending;a.pending=null;kapGo(p,a.entity,true);}kapUI();}}
+function kapTreeAisle(p,top){
+ return V(KAP_TREE.x,top?KAP.top.y:kapWalkingHeight(KAP_TREE.x,p.z),p.z);
+}
+function kapTreeWalk(from,to,top){
+ const aisleFrom=kapTreeAisle(from,top),aisleTo=kapTreeAisle(to,top);
+ return [from.clone(),aisleFrom,aisleTo,to.clone()].filter((p,i,all)=>!i||p.distanceToSquared(all[i-1])>1e-8);
+}
+function kapTreeLength(points){return points.reduce((n,p,i)=>i?n+p.distanceTo(points[i-1]):n,0);}
+function kapTreeTravel(a,points,distance,top){
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i],len=p.distanceTo(q);
+  if(distance<=len||i===points.length-1){
+   a.floor.copy(p).lerp(q,clamp(distance/Math.max(len,.00001),0,1));if(!top)a.floor.y=kapWalkingHeight(a.floor.x,a.floor.z);
+   a.entity.g.rotation.y=Math.atan2(q.x-p.x,q.z-p.z);return;
+  }
+  distance-=len;
+ }
+ if(points[0])a.floor.copy(points[0]);
+}
+ 
+function kapTreeWaitStep(){
+ const A=kapinala;if(A.treeOwner)return;
+ const a=A.actors.filter(a=>a.treeWait&&!a.climb&&!a.motion).sort((a,b)=>a.treeWait.order-b.treeWait.order)[0];
+ if(a)kapClimb(a.treeWait.up,a);
+}
+function kapClimb(up=true,a=kapActor()){
+ const A=kapinala;if(!a||!['visit','gather'].includes(A.phase)||a.motion||a.climb||up&&a.place!=='inside'||!up&&a.place!=='top')return false;
+ if(A.treeOwner&&A.treeOwner!==a){
+  a.treeWait={up,order:a.treeWait?.order??A.clock};if(a===kapActor()){kapMessage('Tikkailla on kulkija. '+a.entity.name+' odottaa omaa vuoroaan.');kapUI();}return true;
+ }
+ A.treeOwner=a;a.treeWait=null;
+ const bottom=KAP.inside.clone(),upper=bottom.clone().setY(KAP.top.y),dest=kapTreeSlot(a,up),entry=up?bottom:upper,exit=up?upper:bottom;
+ const before=kapTreeWalk(a.floor,entry,!up),after=kapTreeWalk(exit,dest,up),speed=a.entity.cfg.baby?1.25:2.1;
+ const approach=kapTreeLength(before)/speed,leave=kapTreeLength(after)/speed;
+ a.climb={up,time:0,from:a.floor.clone(),before,after,approach,leave,ladder:KAP_TREE.climbTime*.8,speed,dest};
+ if(a===kapActor()){A.cameraManual=false;A.place='climb';A.goal=kapView('climb');kapMessage(up?'Kiipeäminen kulkee onton rungon sisällä.':'Laskeudutaan sisätikkaita takaisin maahan.');}
+ kapUI();return true;
+}
+function kapClimbStep(a,dt){
+ const A=kapinala,S=a.climb;if(!S)return;S.time+=dt;
+ const t=S.time,finish=S.approach+S.ladder+S.leave;
+ if(t<S.approach){kapTreeTravel(a,S.before,t*S.speed,!S.up);kapPose(a,1);}
+ else if(t<S.approach+S.ladder){
+  const u=clamp((t-S.approach)/S.ladder,0,1);
+  a.floor.copy(KAP.inside);a.floor.y=KAP.inside.y+(KAP.top.y-KAP.inside.y)*(S.up?u:1-u);a.entity.g.rotation.y=PI;kapPose(a,1,true);
+ }else{kapTreeTravel(a,S.after,(t-S.approach-S.ladder)*S.speed,S.up);kapPose(a,t<finish?1:0);}
+ if(a===kapActor()&&A.place==='climb'&&!A.cameraManual)A.goal.ty=a.floor.y+1.3;
+ if(t>=finish){
+  a.floor.copy(S.dest);a.place=S.up?'top':'inside';a.climb=null;if(A.treeOwner===a)A.treeOwner=null;
+  a.entity.g.rotation.y=0;kapPose(a,0);
+  if(a===kapActor()){A.place=a.place;if(!A.cameraManual)A.goal=kapView(a.place);}
+  if(a.pending){const p=a.pending;a.pending=null;kapGo(p,a.entity,true);}kapUI();
+ }
+}
+function kapTreePetWaiting(a){
+ return !!(a.climb||a.place==='top'||a.place==='inside'&&!a.motion?.treeLeft||a.motion?.treePass==='enter'&&kapinala.treeOwner===a);
+}
+function kapTreePetSpot(pet){
+ const A=kapinala,T=KAP_TREE;
+ if(!A.treePetSpots){
+  const spots=[];
+   
+  for(const radius of [6.25,7.15,8.05,9.0])for(const offset of [.31,-.31,.48,-.48,.67,-.67,.88,-.88]){
+   const x=T.x+radius*Math.sin(offset),z=T.z+radius*Math.cos(offset);
+   if(!kapOutdoorValid(x,z,.24))continue;
+   const point=V(x,kapWalkingHeight(x,z),z);
+   if(spots.every(p=>p.distanceTo(point)>.68))spots.push(point);
+  }
+  A.treePetSpots=spots;
+ }
+ return A.treePetSpots[A.pets.indexOf(pet)]||A.treePetSpots[0]||KAP.tree;
+}
 function kapPetsStep(dt){
  const A=kapinala,previous=manul.g.position.clone(),pets=A.pets.map(p=>p.entity);
- for(const pet of A.pets){const a=A.actors.find(a=>a.entity===pet.owner);if(!a)continue;const e=pet.entity,forward=V(Math.sin(a.entity.g.rotation.y),0,Math.cos(a.entity.g.rotation.y)),n=A.pets.filter(p=>p.owner===pet.owner).indexOf(pet),p=a.floor.clone().addScaledVector(forward,-.65-n*.48);if(p.x>=8&&p.x<=22&&Math.abs(p.z-4)<1.1){p.z=4;p.y=kapBridgeY(p.x)+.02;}if(!a.climb&&a.place!=='top')p.y=kapWalkingHeight(p.x,p.z);e.g.position.copy(p);e.g.rotation.set(0,a.entity.g.rotation.y,0);e.bal.visible=false;if(e.helmet)e.helmet.visible=false;if(e.spr)e.spr.visible=false;if(a.motion?.fly){e.g.position.y=a.floor.y+.12;e.bal.visible=a.floor.y-kapWalkingHeight(a.floor.x,a.floor.z)>.25;}if(a.climb||a.place==='top')e.g.position.y=a.floor.y+.1;if(a.island){const n=A.pets.filter(p=>p.owner===pet.owner).indexOf(pet);e.g.position.set(a.floor.x+(.18+n*.16)*Math.cos(a.island.yaw),Math.max(.20,a.island.y-.12),a.floor.z-(.18+n*.16)*Math.sin(a.island.yaw));}if(kapOuthouseActive(a)&&pet.owner===a.entity){const wait=A.outhouse.petWait;e.g.position.copy(wait).add(V(n*.35,0,n*.34));e.g.rotation.y=-.35;}if(a.home){const j=A.pets.indexOf(pet);e.g.position.set(-22.2+(j%7)*.75,.53,-2.93);e.g.rotation.set(0,0,0);}e.g.visible=!!a.home===(!!kapActor()?.home&&A.place==='home');}
+ for(const pet of A.pets){const a=A.actors.find(a=>a.entity===pet.owner);if(!a)continue;const e=pet.entity,forward=V(Math.sin(a.entity.g.rotation.y),0,Math.cos(a.entity.g.rotation.y)),n=A.pets.filter(p=>p.owner===pet.owner).indexOf(pet),p=a.floor.clone().addScaledVector(forward,-.65-n*.48);if(p.x>=8&&p.x<=22&&Math.abs(p.z-4)<1.1){p.z=4;p.y=kapBridgeY(p.x)+.02;}if(!a.climb&&a.place!=='top')p.y=kapWalkingHeight(p.x,p.z);e.g.position.copy(p);e.g.rotation.set(0,a.entity.g.rotation.y,0);e.bal.visible=false;if(e.helmet)e.helmet.visible=false;if(e.spr)e.spr.visible=false;if(a.motion?.fly){e.g.position.y=a.floor.y+.12;e.bal.visible=a.floor.y-kapWalkingHeight(a.floor.x,a.floor.z)>.25;}if(kapTreePetWaiting(a)){e.g.position.copy(kapTreePetSpot(pet));e.g.rotation.set(0,0,0);}if(a.island){const n=A.pets.filter(p=>p.owner===pet.owner).indexOf(pet);e.g.position.set(a.floor.x+(.18+n*.16)*Math.cos(a.island.yaw),Math.max(.20,a.island.y-.12),a.floor.z-(.18+n*.16)*Math.sin(a.island.yaw));}if(kapOuthouseActive(a)&&pet.owner===a.entity){const wait=A.outhouse.petWait;e.g.position.copy(wait).add(V(n*.35,0,n*.34));e.g.rotation.y=-.35;}if(a.home){const j=A.pets.indexOf(pet);e.g.position.set(-22.2+(j%7)*.75,.53,-2.93);e.g.rotation.set(0,0,0);}e.g.visible=!!a.home===(!!kapActor()?.home&&A.place==='home');}
  const a=kapActor(aada),e=manul;
  if(!a||!e.g.visible||!pets.includes(e))return;
  const yaw=aada.g.rotation.y,forward=V(Math.sin(yaw),0,Math.cos(yaw));
- const waiting=['inside','top'].includes(a.place)||a.climb;
+ const waiting=kapTreePetWaiting(a);
  const special=a.home||a.island||a.islandTravel||a.motion?.fly||kapOuthouseActive(a);
  if(!special){
   const anchor=waiting?KAP.tree:a.floor;
@@ -18308,7 +18393,7 @@ function kapStep(dt){
  else if(A.phase==='landing'){$('kap-veil').style.opacity=smooth(0,.45,A.time);if(A.time>=.45)kapOpen();}
  else if(A.phase==='reveal'){$('kap-veil').style.opacity=1-smooth(0,.65,A.time);if(A.time>=.65){$('kap-veil').hidden=true;kapPhase('visit');}}
  else if(['visit','gather'].includes(A.phase)){
-  A.treeFront.visible=!kapActor()?.climb&&!['inside','top'].includes(kapActor()?.place);for(const a of A.actors){if(a.transition)kapHomeTransition(a,dt);else if(a.climb)kapClimbStep(a,dt);else if(a.motion)kapMotion(a,dt);else kapPose(a,0);kapHomeTick(a,dt);kapCandyTick(a,dt);kapNatureTick(a,dt);
+  kapTreeWaitStep();A.treeFront.visible=!kapActor()?.climb&&kapActor()?.motion?.treePass!=='enter'&&!['inside','top'].includes(kapActor()?.place);for(const a of A.actors){if(a.transition)kapHomeTransition(a,dt);else if(a.climb)kapClimbStep(a,dt);else if(a.motion)kapMotion(a,dt);else kapPose(a,0);kapHomeTick(a,dt);kapCandyTick(a,dt);kapNatureTick(a,dt);
   if(a.pending==='outhouse'&&!a.home&&!a.motion&&!a.transition&&!a.climb&&a.place!=='top'){a.pending=null;kapGo('outhouse',a.entity,true);}
   }kapOuthouseStep(dt);for(const c of kapCandySources())if(c.userData.regrowAt&&A.clock>=c.userData.regrowAt){c.visible=true;delete c.userData.regrowAt;}kapMealTick();kapHomeSync();kapMagicStep(dt);kapPetsStep(dt);kapCottageStep();
   kapPondStep(dt);kapNatureWorldStep(dt);kapStormStep(dt);
@@ -18328,16 +18413,16 @@ function kapUI(){
  const na=kapActor();$('kap-pick-berries').hidden=!na||na.home||na.place!=='berry'||!!na.harvest;$('kap-pick-berries').disabled=!na||!!na.errand||!kapNatureIdle(na);$('kap-make-jam').hidden=!na?.harvest;$('kap-make-jam').disabled=!!na?.errand||!!na&&!kapNatureIdle(na);
  const A=kapinala;$('a-pluto').hidden=!kapCanStart();if(!A.active)return;const a=kapActor(),ready=A.phase==='visit'&&!A.returning,busy=!a||kapOuthouseActive(a)||a.motion||a.climb||a.transition||a.candyTaking||a.candy?.eating||a.waitDoor||a.waitExit||A.magic?.actor===a;
  const P=A.phoenix,companion=!!a&&P?.owner===a,shelter=companion?kapPhoenixShelter(a):'';
- const key=[A.phase,selKid,A.returning,!!A.moonPending,a?.outhouse?.phase,a?.place,!!a?.home,a?.activity?.kind,a?.seat?.id,!!a?.candy,!!a?.candy?.eating,!!a?.candyTaking,A.home?.meal?.phase,A.home?.meal?.made,A.home?.meal?.index,A.home?.cook?.entity.i,A.home?.teaOwner?.entity.i,!!a?.tea,a?.tea?.time!==null,!!a?.transition,a?.errand?.kind,a?.errand?.stage,a?.errand?.index,a?.errand?.audioPhase,kapSpruceCovered(a?.floor||KAP.yard),a?.harvest,!!a?.island,companion,P?.mode,!!P?.queued,shelter,!!A.nature?.jamOwner,!!a?.waitDoor,!!a?.waitExit,a?.motion?.place,!!busy,!!A.magic,A.treeOwner?.entity.i,A.bridgeOwner?.entity.i,A.wings.has(a?.entity)].join('|');if(A.uiKey===key)return;A.uiKey=key;
+ const key=[A.phase,selKid,A.returning,!!A.moonPending,a?.outhouse?.phase,a?.place,!!a?.home,a?.activity?.kind,a?.seat?.id,!!a?.candy,!!a?.candy?.eating,!!a?.candyTaking,A.home?.meal?.phase,A.home?.meal?.made,A.home?.meal?.index,A.home?.cook?.entity.i,A.home?.teaOwner?.entity.i,!!a?.tea,a?.tea?.time!==null,!!a?.transition,a?.errand?.kind,a?.errand?.stage,a?.errand?.index,a?.errand?.audioPhase,kapSpruceCovered(a?.floor||KAP.yard),a?.harvest,!!a?.island,companion,P?.mode,!!P?.queued,shelter,!!A.nature?.jamOwner,!!a?.waitDoor,!!a?.waitExit,a?.motion?.place,!!busy,!!a?.treeWait,!!A.magic,A.treeOwner?.entity.i,A.bridgeOwner?.entity.i,A.wings.has(a?.entity)].join('|');if(A.uiKey===key)return;A.uiKey=key;
  $('kap-space').disabled=!ready||!!A.bridgeOwner;
  const out=$('kap-outhouse');out.disabled=!!(!ready||busy||a?.outhouse);out.setAttribute('aria-pressed',String(!!a?.outhouse));
  $('kap-take').hidden=a?.home||a?.place!=='sweet'||!!a?.candy;$('kap-take').disabled=!ready||!!busy;$('kap-candy-eat').hidden=!a?.candy;$('kap-candy-eat').disabled=!ready||!!busy||!!a?.candyTaking||!!a?.candy?.eating;
  for(const action of ['exit','table','sofa','read','cook','pour','tea']){const b=$('kap-'+action);b.hidden=!a?.home||action==='cook'&&!kapCanCook(a?.entity);b.disabled=!ready||!!busy||action==='eat'&&!A.home?.portions||action==='cook'&&(!!A.home?.meal||!!A.nature?.jamOwner||!kapCanCook(a?.entity))||action==='eat'&&a.activity?.kind==='eat'||action==='pour'&&(!!a.tea||!!A.home?.teaOwner)||action==='tea'&&(!a.tea?.ready||!a.seat||a.tea.time!==null);}
  $('kap-stand').hidden=!a?.home||!a?.seat;$('kap-stand').disabled=!ready||!!busy;$('kap-cabin').textContent=a?.home?'Koko mökki':'Mökki';$('kap-enter').hidden=!!a?.home;$('kap-enter').disabled=!ready||!!busy;
  for(let i=0;i<kids.length;i++){$('kap-k'+i).setAttribute('aria-pressed',String(i===selKid));$('kap-k'+i).disabled=!['visit','gather'].includes(A.phase);}
- for(const p of ['yard','sweet','dust','forest','shore','berry','phoenix','tree','inside']){$('kap-'+p).hidden=!!a?.home;$('kap-'+p).disabled=!!(!ready||busy||p==='inside'&&(a?.place!=='tree'||A.treeOwner&&A.treeOwner!==a));$('kap-'+p).setAttribute('aria-pressed',String(a?.place===p));}
+ for(const p of ['yard','sweet','dust','forest','shore','berry','phoenix','tree','inside']){$('kap-'+p).hidden=!!a?.home;$('kap-'+p).disabled=!!(!ready||busy||p==='inside'&&a?.place!=='tree');$('kap-'+p).setAttribute('aria-pressed',String(a?.place===p));}
  $('kap-magic').hidden=a?.place!=='dust'||A.wings.has(a?.entity);$('kap-magic').disabled=!ready||!!busy||!!A.magic;
- $('kap-climb').hidden=!['inside','top'].includes(a?.place);$('kap-climb').disabled=!!(!ready||busy||A.treeOwner&&A.treeOwner!==a);$('kap-climb').textContent=a?.place==='top'?'Laskeudu tikkaita':'Kiipeä puun sisällä';
+ $('kap-climb').hidden=!['inside','top'].includes(a?.place);$('kap-climb').disabled=!!(!ready||busy||a?.treeWait);$('kap-climb').textContent=a?.treeWait?'Odotetaan tikapuita…':a?.place==='top'?'Laskeudu tikkaita':'Kiipeä puun sisällä';
  $('kap-home').disabled=A.returning;$('kap-home').textContent=A.moonPending?'Keskeytä lento':['visit','reveal','gather'].includes(A.phase)?'Takaisin kotiin':'Keskeytä matka';const status=kapOuthouseStatus(a)||(a?.home?kapHomeStatus(a):a?.errand||a?.island||a?.harvest?kapNatureStatus(a):a?.entity.name+' · '+(kapSpruceCovered(a?.floor||KAP.yard)?'kuusen sateensuojassa':A.wings.has(a?.entity)?'siivet selässä':'tutkimusretkellä'));
  const phoenix=shelter==='outhouse'?'Feeniks odottaa huussin ulkopuolella':shelter==='cabin'?'Feeniks odottaa mökin ulkopuolella':shelter==='tree'?'Feeniks odottaa onton puun ulkopuolella':P?.mode==='join'?(P.queued?'Kohde valittu. Feeniks lentää ensin hahmon luo.':'Feeniks lentää hahmon luo'):'Feeniks seurana';
  $('kap-status').textContent=ready?status+(companion?' · '+phoenix:''):A.phase==='gather'?(P?.mode==='return'?'Feeniks lentää pesälleen. Ystävät palaavat taloautolle…':'Ystävät palaavat taloautolle…'):['outbound','depart','landing'].includes(A.phase)?'Matkalla Plutoon…':'Kotimatkalla…';
